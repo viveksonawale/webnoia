@@ -21,7 +21,7 @@ export default function Home() {
       <main className="flex-grow flex flex-col items-center w-full">
         <Hero />
         <Showcase />
-        <Recognition />
+        {/* <Recognition /> */}
         <Work />
         <Services />
         <HowItWorks />

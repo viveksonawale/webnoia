@@ -18,7 +18,7 @@ export default function Footer({ className = "" }: FooterProps) {
                 className="h-16 sm:h-20 md:h-24 w-auto max-w-full -ml-3 sm:-ml-4 md:-ml-6 mb-2 object-contain"
               />
               <p className="text-white/40 text-xs sm:text-sm font-sans mb-4">
-                © 2025 - Webnoia - Web Design Agency
+                © {new Date().getFullYear()} - Webnoia - Web Design Agency
               </p>
               <a
                 href="mailto:webnoiaofficial@gmail.com"
@@ -46,10 +46,10 @@ export default function Footer({ className = "" }: FooterProps) {
                 Company
               </p>
               {[
-                { label: "Services", href: "#services" },
-                { label: "How it Works", href: "#how-it-works" },
-                { label: "Pricing", href: "#pricing" },
-                { label: "Contact", href: "#contact" },
+                { label: "Home", href: "/#home" },
+                { label: "Work", href: "/#work" },
+                { label: "Service", href: "/#services" },
+                { label: "Testimonials", href: "/#testimonial" },
               ].map(({ label, href }) => (
                 <a
                   key={label}
@@ -67,8 +67,8 @@ export default function Footer({ className = "" }: FooterProps) {
                 Legal
               </p>
               {[
-                { label: "Privacy Policy", href: "/privacy-policy" },
-                { label: "Terms of Service", href: "/terms-of-service" },
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Terms of Service", href: "/terms" },
                 { label: "Refund Policy", href: "/refund-policy" },
               ].map(({ label, href }) => (
                 <a

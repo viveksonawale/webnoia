@@ -178,11 +178,10 @@ export default function HowItWorks({ className = "" }: HowItWorksProps) {
 
                         <h2 className="text-5xl font-bold text-ink-primary tracking-tight mb-4 font-display">
                           Great design,{" "}
-                          <br />
                           <span className="font-serif italic font-medium text-brand-jade">done simply.</span>
                         </h2>
                         <p className="text-ink-secondary text-lg max-w-sm font-sans">
-                          No agency fluff or black-box processes. Just a straightforward path from idea to a live site that converts.
+                          No agency fluff or black-box processes. Just a straight-forward path from idea to a live site that converts.
                         </p>
                       </>
                     ) : (

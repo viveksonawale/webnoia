@@ -253,7 +253,7 @@ export default function FAQ({ className = "" }: FAQProps) {
 
               {/* Chat Footer Accent */}
               <div className="mt-8 pt-5 border-t border-brand-border/60 flex items-center justify-between text-xs sm:text-sm text-gray-500 font-sans">
-                <span className="font-medium text-gray-600">Have more questions?</span>
+                <span className="font-medium text-gray-600">Have more questions ?</span>
                 <Link
                   href="/schedule"
                   className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-jade text-white text-xs sm:text-sm font-semibold font-display shadow-[0_4px_16px_rgba(20,92,82,0.25)] hover:shadow-[0_6px_24px_rgba(20,92,82,0.35)] hover:bg-[#0f463e] transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer"

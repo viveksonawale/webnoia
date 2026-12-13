@@ -14,8 +14,8 @@ export const HERO_COPY = {
   primaryCta: { label: "Schedule a 1:1 Meeting", href: "/schedule" },
   secondaryCta: { label: "View Services", href: "#services" },
   trustSignal: {
-    rating: "4.9",
-    count: "300+",
+    rating: "4.8",
+    count: "3+",
     label: "Scaled Brands",
     avatars: [
       "https://i.pravatar.cc/150?img=1",
@@ -99,7 +99,7 @@ export const SERVICES = [
     number: "04",
     title: "Website Maintenance",
     description:
-      "Your site needs ongoing care  security patches, dependency updates, content changes, and performance monitoring. We handle it all, quietly and reliably.",
+      "Your site needs ongoing care - security patches, dependency updates, content changes, and performance monitoring. We handle it all, quietly and reliably.",
     features: ["Monthly updates", "Security monitoring", "Content changes", "Uptime tracking"],
     // color: "from-orange-50 to-red-50",
     accent: "#145C52",
@@ -110,7 +110,7 @@ export const HOW_IT_WORKS = [
   {
     step: "01",
     title: "We Listen First",
-    description: "We take the time to understand your business, audience, and main goals. No generic templates or guessworkjust custom strategy.",
+    description: "We take the time to understand your business, audience, and main goals. No generic templates or guess work just custom strategy.",
   },
   {
     step: "02",
@@ -222,7 +222,7 @@ export const FAQ_ITEMS = [
     id: "faq1",
     question: "What kind of businesses do you work with?",
     answer:
-      "We primarily work with SaaS founders, startups, and small-to-medium businesses that need a reliable web team without the overhead of hiring in-house. If you have a website and want it to be better  we're a fit.",
+      "We primarily work with SaaS founders, startups, and small-to-medium businesses that need a reliable web team without the overhead of hiring in-house. If you have a website and want it to be better - we're a fit.",
   },
   {
     id: "faq2",
@@ -263,7 +263,7 @@ export const FOUNDERS = [
   {
     id: "f2",
     name: "Akshata Bhoi",
-    title: "Founder",
+    title: "Co-Founder",
     avatar: "/about/akshatabhio.jpg",
     objectPosition: "center 20%",
     description:

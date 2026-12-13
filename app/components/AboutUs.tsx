@@ -35,7 +35,7 @@ export default function AboutUs({ className = "" }: AboutUsProps) {
             Good Ideas Deserve <span className="font-serif italic font-medium text-brand-jade">Great Execution.</span>
           </h2>
           <p className="text-ink-secondary text-sm md:text-base max-w-md mx-auto font-sans">
-            Partnering with clients worldwide since 2024
+            Partnering with clients worldwide since 2026
           </p>
         </div>
 

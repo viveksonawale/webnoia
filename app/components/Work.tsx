@@ -1,8 +1,14 @@
+
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Monitor,
+  Smartphone,
+  ChevronDown,
+} from "lucide-react";
 
 const PROJECTS = [
   {
@@ -25,6 +31,16 @@ const PROJECTS = [
     link: "https://www.micasadoor.com/",
     fit: "cover",
   },
+  {
+    id: "alie-surfboards",
+    title: "ALIE Surfboards",
+    year: "2026",
+    category: "Websites",
+    tags: ["B2C", "E-Commerce"],
+    image: "/website-images/alie-surfboards.avif",
+    comingSoon: true,
+    fit: "cover",
+  },
   // {
   //   id: "sms",
   //   title: "SMS - Society Management System",
@@ -43,7 +59,7 @@ const PROJECTS = [
     tags: ["App", "Mobile", "SaaS"],
     image: "/app-images/app1.avif",
     hideIcon: true,
-    fit: "cover", // Optimized for mobile app screenshots to prevent cropping
+    fit: "cover",
   },
 ];
 
@@ -52,87 +68,132 @@ const TABS = [
   { id: "Apps & More", label: "Apps & More", icon: Smartphone },
 ];
 
+const INITIAL_PROJECT_COUNT = 3;
+
 export default function Work() {
   const [activeTab, setActiveTab] = useState("Websites");
+  const [showAll, setShowAll] = useState(false);
 
-  const filteredProjects = PROJECTS.filter((p) => p.category === activeTab);
+  const filteredProjects = PROJECTS.filter(
+    (project) => project.category === activeTab
+  );
+
+  const visibleProjects = showAll
+    ? filteredProjects
+    : filteredProjects.slice(0, INITIAL_PROJECT_COUNT);
+
+  const hasMoreProjects =
+    filteredProjects.length > INITIAL_PROJECT_COUNT;
+
+  const handleTabChange = (tabId: string) => {
+    setActiveTab(tabId);
+    setShowAll(false);
+  };
+
+  // Keep one or two cards centered without stretching them.
+  const gridLayout =
+    visibleProjects.length === 1
+      ? "max-w-[420px] grid-cols-1"
+      : visibleProjects.length === 2
+        ? "max-w-[850px] grid-cols-1 sm:grid-cols-2"
+        : "max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <section id="work" className="relative w-full py-16 md:py-24 bg-brand-white border-y border-brand-border/40 overflow-hidden">
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col items-center">
+    <section
+      id="work"
+      className="relative w-full overflow-hidden border-y border-brand-border/40 bg-brand-white py-16 md:py-24"
+    >
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 sm:px-6 md:px-8">
+
         {/* Header */}
-        <div className="text-center mb-10 md:mb-14 max-w-3xl">
+        <div className="mb-10 max-w-3xl text-center md:mb-14">
           <div className="mb-4 flex justify-center">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-jade/10 border border-brand-jade/20 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-jade font-display">
-              <svg
-                className="w-3.5 h-3.5 text-brand-jade"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-              </svg>
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-jade/20 bg-brand-jade/10 px-4 py-1.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-brand-jade sm:text-sm">
+              <Monitor className="h-3.5 w-3.5" />
               Work
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ink-primary tracking-tight font-display mb-4">
+          <h2 className="mb-4 font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl md:text-5xl">
             Our Work.{" "}
-            <span className="font-serif italic font-normal text-brand-jade">
+            <span className="font-serif font-normal italic text-brand-jade">
               Your Profits.
             </span>
           </h2>
-          <p className="text-sm md:text-base text-ink-secondary leading-relaxed font-sans max-w-xl mx-auto px-4">
-            Don&apos;t take our word for it, see it for yourself. Here are some of our most impactful projects.
+
+          <p className="mx-auto max-w-xl px-4 font-sans text-sm leading-relaxed text-ink-secondary md:text-base">
+            Don&apos;t take our word for it, see it for yourself.
+            Here are some of our most impactful projects.
           </p>
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="mb-10 flex flex-wrap justify-center gap-3 md:mb-12">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
+
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${isActive
-                    ? "bg-brand-jade text-white shadow-[0_8px_20px_rgba(20,92,82,0.25)] border-2 border-brand-jade"
-                    : "bg-white text-ink-secondary border-2 border-brand-border hover:border-brand-jade/30 hover:text-ink-primary"
-                  }`}
+                type="button"
+                onClick={() => handleTabChange(tab.id)}
+                aria-pressed={isActive}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-5 py-3 text-sm font-semibold transition-all duration-300 sm:px-6 ${
+                  isActive
+                    ? "border-brand-jade bg-brand-jade text-white shadow-[0_8px_20px_rgba(20,92,82,0.20)]"
+                    : "border-brand-border bg-white text-ink-secondary hover:border-brand-jade/30 hover:text-ink-primary"
+                }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-ink-secondary"}`} />
+                <Icon className="h-4 w-4" />
                 {tab.label}
               </button>
             );
           })}
         </div>
 
-        {/* Responsive Projects Grid */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 relative items-stretch">
-          {filteredProjects.length > 0 ? (
-            filteredProjects.map((project) => {
+        {/* Projects Grid */}
+        <div
+          className={`mx-auto grid w-full items-stretch justify-center gap-5 md:gap-6 ${gridLayout}`}
+        >
+          {visibleProjects.length > 0 ? (
+            visibleProjects.map((project) => {
               const ImageContent = (
-                <div className="relative w-full h-[260px] sm:h-[300px] md:h-[320px] rounded-xl overflow-hidden mb-4 bg-gray-50/80 border border-brand-border/40 flex items-center justify-center">
+                <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-brand-border/40 bg-gray-50/80">
+
+                  {/* Project Image */}
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 500px"
-                    className={`transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] ${project.fit === "contain"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      project.comingSoon
+                        ? "scale-[1.04] blur-[3px]"
+                        : "group-hover:scale-[1.03]"
+                    } ${
+                      project.fit === "contain"
                         ? "object-contain p-4 object-center"
                         : "object-cover object-top"
-                      }`}
+                    }`}
                   />
-                  {!project.hideIcon && (
-                    <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="w-12 h-12 bg-brand-jade text-white rounded-full flex items-center justify-center scale-0 group-hover:scale-100 transition-transform duration-300 ease-out shadow-lg">
-                        <ArrowUpRight className="w-5 h-5" />
+
+                  {/* Centered Coming Soon Overlay */}
+                  {project.comingSoon && (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/20">
+                      <div className="rounded-full border border-white/80 bg-white/85 px-7 py-3.5 shadow-xl backdrop-blur-md sm:px-8 sm:py-4">
+                        <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.25em] text-brand-jade sm:text-sm">
+                          Coming Soon
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Normal Hover Overlay */}
+                  {!project.hideIcon && !project.comingSoon && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <div className="flex h-12 w-12 scale-0 items-center justify-center rounded-full bg-brand-jade text-white shadow-lg transition-transform duration-300 ease-out group-hover:scale-100">
+                        <ArrowUpRight className="h-5 w-5" />
                       </div>
                     </div>
                   )}
@@ -140,16 +201,17 @@ export default function Work() {
               );
 
               return (
-                <div
+                <article
                   key={project.id}
-                  className="group relative bg-[#F9F9F9] rounded-2xl p-3 overflow-hidden border border-brand-border/60 transition-all duration-300 hover:shadow-xl hover:border-brand-jade/30 flex flex-col justify-between"
+                  className="group flex h-full min-w-0 flex-col rounded-2xl border border-brand-border/60 bg-[#F9F9F9] p-3 transition-all duration-300 hover:border-brand-jade/30 hover:shadow-xl"
                 >
                   {/* Image Block */}
-                  {project.link ? (
+                  {project.link && !project.comingSoon ? (
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Visit ${project.title} website`}
                       className="block w-full"
                     >
                       {ImageContent}
@@ -158,37 +220,62 @@ export default function Work() {
                     ImageContent
                   )}
 
-                  {/* Info Container */}
-                  <div className="flex items-center justify-between px-2 pb-1 gap-3">
-                    <div className="flex flex-col min-w-0 pr-2">
-                      <h3 className="text-sm sm:text-base md:text-lg font-bold text-ink-primary font-display truncate">
+                  {/* Project Information */}
+                  <div className="flex flex-1 items-center justify-between gap-3 px-2 pb-2">
+                    <div className="flex min-w-0 flex-col">
+                      <h3 className="truncate font-display text-sm font-bold text-ink-primary sm:text-base md:text-lg">
                         {project.title}
                       </h3>
-                      <span className="text-xs md:text-sm text-ink-secondary font-medium">
+
+                      <span className="mt-1 text-xs font-medium text-ink-secondary sm:text-sm">
                         {project.year}
                       </span>
                     </div>
 
-                    <div className="flex gap-1.5 shrink-0 items-center">
+                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 bg-brand-border/40 text-ink-primary text-[11px] font-semibold rounded-full whitespace-nowrap"
+                          className="whitespace-nowrap rounded-full bg-brand-border/40 px-2.5 py-1 text-[10px] font-semibold text-ink-primary sm:text-[11px]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })
           ) : (
-            <div className="col-span-1 md:col-span-2 py-20 flex justify-center items-center">
-              <p className="text-ink-secondary text-base">No projects available in this category yet.</p>
+            <div className="col-span-full flex items-center justify-center py-16">
+              <p className="text-base text-ink-secondary">
+                No projects available in this category yet.
+              </p>
             </div>
           )}
         </div>
+
+        {/* View All / Show Less */}
+        {hasMoreProjects && (
+          <div className="mt-9 flex w-full justify-center md:mt-12">
+            <button
+              type="button"
+              onClick={() => setShowAll((previous) => !previous)}
+              aria-expanded={showAll}
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-brand-jade/30 bg-white px-7 py-3.5 text-sm font-semibold text-brand-jade shadow-sm transition-all duration-300 hover:border-brand-jade hover:bg-brand-jade hover:text-white hover:shadow-[0_8px_24px_rgba(20,92,82,0.16)]"
+            >
+              {showAll ? "Show Less" : "View All Projects"}
+
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-300 ${
+                  showAll
+                    ? "rotate-180"
+                    : "group-hover:translate-y-0.5"
+                }`}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
