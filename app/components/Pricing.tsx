@@ -331,7 +331,7 @@ export default function Pricing({ className = "" }: PricingProps) {
           </div>
 
           <a
-            href="mailto:hello@webnoia.com"
+            href="mailto:webnoiaofficial@gmail.com"
             className="
               group/btn
               relative

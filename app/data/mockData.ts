@@ -264,7 +264,7 @@ export const FOUNDERS = [
     id: "f2",
     name: "Akshata Bhoi",
     title: "Co-Founder",
-    avatar: "/about/akshatabhio.jpg",
+    avatar: "/about/akshatabhoi.jpg",
     objectPosition: "center 20%",
     description:
       "With expertise bridging UI/UX and full-stack development, Akshata leads the technical and experiential vision of our projects, delivering impactful digital solutions.",
